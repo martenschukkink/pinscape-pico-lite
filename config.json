@@ -1,4 +1,4 @@
-// Pinscape Pico Lite configuration - Copyright 2025 Marten Schukkink / BSD-3-Clause license / NO WARRANTY
+// Pinscape Pico Lite v3 configuration - Copyright 2025-2026 Marten Schukkink / BSD-3-Clause license / NO WARRANTY
 // Based on Starter Template - Copyright 2024, 2025 Michael J Roberts / BSD-3-Clause license / NO WARRANTY
 {
     // ---------------------------------------------------------------------
@@ -68,115 +68,117 @@
     // physical button input ports and the actions that the buttons
     // invoke.
 
+    // Button inputs - GPIO numbers match the Pinscape Pico Lite v3 PCB.
+    // All buttons are active-low (switch between GPxx and GND); Pinscape enables
+    // the internal pull-up on each GPIO by default.
     buttons: [
-	// Left flipper button
-        { 
+        // J1 LEFT pin 1 - Left flipper button
+        {
             source: { type: "gpio", gp: 0 },
             action: { type: "key", key: "left shift" },
         },
-        // Right flipper button
-        { 
+        // J1 LEFT pin 2 - Left 2nd flipper switch (double-leaf)
+        {
             source: { type: "gpio", gp: 1 },
-            action: { type: "key", key: "right shift" },
-        },
-        // Left 2nd flipper switch (for double-leaf switches)
-        { 
-            source: { type: "gpio", gp: 2 },
             action: { type: "key", key: "left windows" },
         },
-        // Right 2nd flipper switch (for double-leaf switches)
-        { 
-            source: { type: "gpio", gp: 3 },
-            action: { type: "key", key: "right alt" },
-        },
-        // Left MagnaSave button
-        { 
-            source: { type: "gpio", gp: 4 },
+        // J1 LEFT pin 3 - Left MagnaSave
+        {
+            source: { type: "gpio", gp: 2 },
             action: { type: "key", key: "left ctrl" },
         },
-        // Right MagnaSave button
-        { 
+        // J2 RIGHT pin 1 - Right flipper button
+        {
+            source: { type: "gpio", gp: 3 },
+            action: { type: "key", key: "right shift" },
+        },
+        // J2 RIGHT pin 2 - Right 2nd flipper switch (double-leaf)
+        {
+            source: { type: "gpio", gp: 4 },
+            action: { type: "key", key: "right alt" },
+        },
+        // J2 RIGHT pin 3 - Right MagnaSave
+        {
             source: { type: "gpio", gp: 5 },
             action: { type: "key", key: "right ctrl" },
         },
-        // Start button
-        { 
+        // J3 FRONT pin 1 - Start
+        {
             source: { type: "gpio", gp: 6 },
             action: { type: "key", key: "1" },
         },
-        // Exit button
-        { 
+        // J3 FRONT pin 2 - Extra Ball / Buy-In
+        {
             source: { type: "gpio", gp: 7 },
-            action: { type: "key", key: "esc" },
-        },
-        // Launch Ball
-        { 
-            source: { type: "gpio", gp: 8 },
-            action: { type: "key", key: "enter" },
-        },
-        // Extra Ball/Buy-In Button
-        { 
-            source: { type: "gpio", gp: 9 },
             action: { type: "key", key: "2" },
         },
-        // Operator control panel cancel/exit
-        { 
+        // J3 FRONT pin 3 - Exit
+        {
+            source: { type: "gpio", gp: 8 },
+            action: { type: "key", key: "esc" },
+        },
+        // J3 FRONT pin 4 - Launch Ball
+        {
+            source: { type: "gpio", gp: 9 },
+            action: { type: "key", key: "enter" },
+        },
+        // J4 CTRL PANEL pin 1 - Operator panel cancel/exit
+        {
             source: { type: "gpio", gp: 10 },
             action: { type: "key", key: "7" },
         },
-        // Operator control panel previous/down
-        { 
+        // J4 CTRL PANEL pin 2 - Operator panel previous/down
+        {
             source: { type: "gpio", gp: 11 },
             action: { type: "key", key: "8" },
         },
-        // Operator control panel next/up
-        { 
+        // J4 CTRL PANEL pin 3 - Operator panel next/up
+        {
             source: { type: "gpio", gp: 12 },
             action: { type: "key", key: "9" },
         },
-        // Operator control panel enter/select
-        { 
+        // J4 CTRL PANEL pin 4 - Operator panel enter/select
+        {
             source: { type: "gpio", gp: 13 },
             action: { type: "key", key: "0" },
         },
-        // VP Volume Down
-        { 
-            source: { type: "gpio", gp: 14 },
-            action: { type: "key", key: "-" },
-        },
-        // VP Volume Up
+        // J5 VOLUME pin 1 - VP volume up
         {
-            source: { type: "gpio", gp: 15 },
+            source: { type: "gpio", gp: 14 },
             action: { type: "key", key: "+" },
         },
-        // Coin door open/closed switch
-        { 
-            source: { type: "gpio", gp: 21 },
+        // J5 VOLUME pin 2 - VP volume down
+        {
+            source: { type: "gpio", gp: 15 },
+            action: { type: "key", key: "-" },
+        },
+        // J6 COIN DOOR pin 1 - Coin door open/closed switch
+        {
+            source: { type: "gpio", gp: 18 },
             action: { type: "key", key: "end" },
         },
-        // Left coin chute switch
-        { 
-            source: { type: "gpio", gp: 20 },
-            action: { type: "key", key: "3" },
-        },	
-        // Middle coin chute switch
-        { 
+        // J6 COIN DOOR pin 2 - Left coin chute
+        {
             source: { type: "gpio", gp: 19 },
+            action: { type: "key", key: "3" },
+        },
+        // J6 COIN DOOR pin 3 - Middle coin chute
+        {
+            source: { type: "gpio", gp: 20 },
             action: { type: "key", key: "4" },
         },
-        // Right coin chute switch
-        { 
-            source: { type: "gpio", gp: 18 },
+        // J6 COIN DOOR pin 4 - Right coin chute
+        {
+            source: { type: "gpio", gp: 21 },
             action: { type: "key", key: "5" },
         },
-        // Spare 1 - NOT CONFIGURED
-        //{ 
-        //    source: { type: "gpio", gp: 17 },
+        // J7 SPARE pin 1 (GP16) and pin 2 (GP17) - not configured; uncomment and pick a key
+        //{
+        //    source: { type: "gpio", gp: 16 },
         //    action: { type: "key", key: "" },
         //},
-        // Spare 2 - NOT CONFIGURED
-        //{ 
-        //    source: { type: "gpio", gp: 16 },
+        //{
+        //    source: { type: "gpio", gp: 17 },
         //    action: { type: "key", key: "" },
         //},
     ],
@@ -187,6 +189,7 @@
     // Nudging through MMA8451Q accelerometer chip 
     
     nudge: {
+      source: "mma8451q",   // nudge data comes from the MMA8451Q module (A1)
       x: "+X",              // map the chip's X axis to Pinscape's nudge X axis
       y: "+Y",              // map the chip's Y axis to Pinscape's nudge Y axis
       z: "+Z",              // map the chip's Z axis to Pinscape's nudge Z axis
@@ -228,6 +231,6 @@
       sda: 26,         // the GPIO port number where you connected the chip's SDA pin
       scl: 27,         // GPIO port connected to the chip's SCL pin
       speed: 400000,   // bus speed - most chips operate at 400000
-      pullup: true,    // enable the Pico's internal pull-up resistors on SDA and SCL
+      pullup: false,   // not needed: the Adafruit MMA8451 and ADS1115 modules each have 10K pull-ups on SDA/SCL
     },
 }

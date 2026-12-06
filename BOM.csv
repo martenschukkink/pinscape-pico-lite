@@ -1,12 +1,18 @@
-﻿Manufacturer Part Number,Manufacturer Name,Description,Quantity,Digi-Key Part Number
-SC0917,Raspberry Pi,RASPBERRY PI PICO H RP2040,1,2648-SC0917-ND
-2019,Adafruit Industries LLC,MMA8451 3AXIS ACCEL BREAKOUT BRD,1,1528-1041-ND
-1085,Adafruit Industries LLC,ADS1115 16BIT ADC 4CH PROG GAIN,1,1528-1085-ND
-0022232021,Molex,CONN HEADER VERT 2POS 2.54MM,10,900-0022232021-ND
-0022012027,Molex,CONN RCPT HSG 2POS 2.54MM,10,WM2011-ND
-0022232031,Molex,CONN HEADER VERT 3POS 2.54MM,1,WM4201-ND
-0022012037,Molex,CONN RCPT HSG 3POS 2.54MM,1,WM2012-ND
-0022232041,Molex,CONN HEADER VERT 4POS 2.54MM,3,WM4202-ND
-0022012047,Molex,CONN RCPT HSG 4POS 2.54MM,3,900-0022012047-ND
-CF14JT10K0,Stackpole Electronics Inc,RES 10K OHM 5% 1/4W AXIAL,2,CF14JT10K0CT-ND
-0008500113,Molex,CONN 22-30AWG CRIMP TIN,100,WM1114CT-ND
+Ref,Qty,Description,Manufacturer,MPN,DigiKey,Notes
+U1,1,Raspberry Pi Pico H (or Pico with own headers),Raspberry Pi,SC0917,2648-SC0917-ND,"Plugs into the two 20-pin sockets, USB towards the left board edge"
+U1 socket,2,"Female socket header 1x20, 2.54 mm, straight",Würth Elektronik,61302011821,732-61302011821-ND,Lets you replace the Pico; any 1x20 2.54 mm female header works
+A1,1,Adafruit MMA8451 accelerometer breakout,Adafruit,2019,1528-1041-ND,Solder the supplied 1x8 male header on the module; DigiKey stock is often low - Opencircuit (NL) is an Adafruit distributor
+A1 socket,1,"Female socket header 1x8, 2.54 mm (optional - or solder module directly)",Würth Elektronik,61300811821,732-61300811821-ND,For best nudge rigidity solder the module directly or add M2.5 standoffs
+A2,1,"Adafruit ADS1115 16-bit ADC, STEMMA QT version (two 6-pin rows)",Adafruit,1085,1528-1085-ND,Only the current STEMMA QT version fits (A+ A3 A2 A1 A0 A- / VIN GND SCL SDA ADDR ALRT)
+A2 socket,2,"Female socket header 1x6, 2.54 mm (optional)",Würth Elektronik,61300611821,732-61300611821-ND,
+"R1, R2",2,"Resistor 10 kΩ 1% 0.25 W metal film, axial, 10.16 mm pitch",Yageo,MFR-25FBF52-10K,10.0KXBK-ND,Body Ø2.4 x 6.3 mm; max Ø2.5 mm because R1/R2/C1/C2 are 3.175 mm apart. 1% keeps the 1.65 V reference centred
+"C1, C2",2,"Capacitor 100 nF 50 V X7R ceramic, radial, 5.0 mm lead spacing, max 2.5 mm thick",TDK,FG28X7R1H104KNT06,445-173588-1-ND,"Max 2.5 mm thick: C1 and C2 are 3.175 mm apart, so thicker caps (e.g. KEMET C322, 3.8 mm) touch"
+SW1,1,Tactile switch 6x6 mm THT (reset),Omron,B3F-1000,SW400-ND,Optional - resets the Pico (RUN to GND)
+"J1, J2, J9",3,"Header KK 254 4-pin vertical, friction lock",Molex,22-23-2041,WM4202-ND,
+"J3, J4, J6",3,"Header KK 254 5-pin vertical, friction lock",Molex,22-23-2051,WM4203-ND,
+"J5, J7, J8",3,"Header KK 254 3-pin vertical, friction lock",Molex,22-23-2031,WM4201-ND,
+(cable),3,Housing KK 254 4-pin,Molex,22-01-2047,900-0022012047-ND,"Mates with J1, J2, J9"
+(cable),3,Housing KK 254 5-pin,Molex,22-01-2057,WM2014-ND,"Mates with J3, J4, J6"
+(cable),3,Housing KK 254 3-pin,Molex,22-01-2037,WM2012-ND,"Mates with J5, J7, J8"
+(cable),~40,"Crimp terminal KK 254, 22-30 AWG",Molex,08-50-0113,WM1114CT-ND,
+H1-H4,4,"M3 screw + spacer/standoff for board mounting, spacer at least 5 mm",any,,,"Solder joints stick out a few mm on the back, so use spacers of 5 mm or more"
