@@ -6,7 +6,7 @@ A1 socket,1,"Female socket header 1x8, 2.54 mm (optional - or solder module dire
 A2,1,"Adafruit ADS1115 16-bit ADC, STEMMA QT version (two 6-pin rows)",Adafruit,1085,1528-1085-ND,Only the current STEMMA QT version fits (A+ A3 A2 A1 A0 A- / VIN GND SCL SDA ADDR ALRT)
 A2 socket,2,"Female socket header 1x6, 2.54 mm (optional)",Würth Elektronik,61300611821,,
 "R1, R2",2,"Resistor 10 kΩ 1% 0.25 W metal film, axial, 10.16 mm pitch",Yageo,MFR-25FBF52-10K,,Any 1/4 W 10k; 1% keeps the 1.65 V reference centred
-"C1, C2",2,"Capacitor 100 nF 50 V X7R ceramic, 5.08 mm lead spacing",any,,,2.54 mm parts also fit with slightly bent leads
+"C1, C2",2,"Capacitor 100 nF 50 V X7R ceramic, radial, 5.0 mm lead spacing, max 2.5 mm thick",TDK,FG28X7R1H104KNT06,445-173588-1-ND,"Max 2.5 mm thick: C1 and C2 are 3.175 mm apart, so thicker caps (e.g. KEMET C322, 3.8 mm) touch"
 SW1,1,Tactile switch 6x6 mm THT (reset),Omron,B3F-1000,SW400-ND,Optional - resets the Pico (RUN to GND)
 "J1, J2, J9",3,"Header KK 254 4-pin vertical, friction lock",Molex,22-23-2041,WM4202-ND,
 "J3, J4, J6",3,"Header KK 254 5-pin vertical, friction lock",Molex,22-23-2051,,
